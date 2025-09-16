@@ -199,13 +199,23 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       const decks = await ankiRequest<string[]>("deckNames");
 
       return {
-        toolResult: `Here is a list of the decks in the user's Anki collection: ${decks.join(", ")}`,
+        content: [
+          {
+            type: "text",
+            text: `Here is a list of the decks in the user's Anki collection: ${decks.join(", ")}`,
+          }
+        ],
       };
     case "listModels":
       const models = await ankiRequest<string[]>("modelNames");
 
       return {
-        toolResult: `Here is the list of note models in the user's Anki collection: ${models}`,
+        content: [
+          {
+            type: "text",
+            text: `Here is the list of note models in the user's Anki collection: ${models}`,
+          }
+        ],
       };
     case "getModel":
       if (!request.params.arguments) {
@@ -219,7 +229,12 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       });
 
       return {
-        toolResult: `Here is the ${request.params.arguments.modelName} in the user's Anki collection: ${JSON.stringify(model)}`,
+        content: [
+          {
+            type: "text",
+            text: `Here is the ${request.params.arguments.modelName} in the user's Anki collection: ${JSON.stringify(model)}`,
+          }
+        ],
       };
     case "addNotes":
       const createdNoteIds = await ankiRequest<number[]>(
@@ -227,7 +242,12 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         request.params.arguments,
       );
       return {
-        toolResult: `Created notes with the following IDs: ${createdNoteIds.join(", ")}`,
+        content: [
+          {
+            type: "text",
+            text: `Created notes with the following IDs: ${createdNoteIds.join(", ")}`,
+          }
+        ],
       };
     case "addNote":
       const createdNoteId = await ankiRequest<number>(
@@ -235,7 +255,12 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         { note: request.params.arguments },
       );
       return {
-        toolResult: `Created note with the following ID: ${createdNoteId}`,
+        content: [
+          {
+            type: "text",
+            text: `Created note with the following ID: ${createdNoteId}`,
+          }
+        ],
       };
 
     default:
